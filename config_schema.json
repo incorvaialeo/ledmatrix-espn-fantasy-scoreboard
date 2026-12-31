@@ -1,0 +1,183 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ESPN Fantasy Scoreboard",
+  "type": "object",
+  "x-propertyOrder": [
+    "enabled",
+    "demo_mode",
+    "league_id",
+    "season",
+    "matchup_team",
+    "matchup_opponent",
+    "pinned_matchup_only",
+    "team_id",
+    "matchup_period",
+    "swid",
+    "espn_s2",
+    "show_matchups",
+    "show_logos",
+    "show_projections",
+    "show_standings",
+    "display_duration",
+    "matchup_seconds",
+    "update_interval",
+    "decimal_places",
+    "leader_color"
+  ],
+  "properties": {
+    "enabled": {
+      "type": "boolean",
+      "default": false,
+      "title": "Enabled",
+      "description": "Show ESPN Fantasy in your display rotation."
+    },
+    "demo_mode": {
+      "type": "boolean",
+      "default": false,
+      "title": "Demo Mode",
+      "description": "Show clearly labeled sample scores without using ESPN or credentials. Clear both matchup selectors and set Team ID to 0 to see every demo matchup."
+    },
+    "league_id": {
+      "type": "string",
+      "default": "",
+      "maxLength": 500,
+      "title": "League ID or ESPN League URL",
+      "description": "Paste your ESPN Fantasy Football league link or the numeric leagueId from it."
+    },
+    "season": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 2100,
+      "title": "NFL Season",
+      "description": "0 selects the current football season automatically. For the 2026 season, including January 2027 playoffs, enter 2026."
+    },
+    "team_id": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 1000,
+      "title": "Team ID (Optional / Legacy)",
+      "description": "0 rotates all matchups when Pin Matchup is blank. Enter a numeric team ID as an alternative to the team name selector. The selected team is displayed in the top row."
+    },
+    "matchup_period": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 30,
+      "title": "Matchup Period",
+      "description": "0 follows ESPN's current matchup period. Set a number to view a specific period; playoff periods can span multiple weeks.",
+      "x-advanced": true
+    },
+    "swid": {
+      "type": "string",
+      "default": "",
+      "title": "SWID (Private Leagues)",
+      "description": "ESPN session cookie. Leave blank for a public league. Keep it private and enter only its value on your local device.",
+      "x-secret": true
+    },
+    "espn_s2": {
+      "type": "string",
+      "default": "",
+      "title": "espn_s2 (Private Leagues)",
+      "description": "Second ESPN session cookie. Leave blank for a public league. Never share or publish it.",
+      "x-secret": true
+    },
+    "display_duration": {
+      "type": "number",
+      "default": 45,
+      "minimum": 1,
+      "maximum": 300,
+      "title": "Display Duration",
+      "description": "Seconds the fantasy scoreboard stays in the LEDMatrix display rotation."
+    },
+    "matchup_seconds": {
+      "type": "integer",
+      "default": 5,
+      "minimum": 2,
+      "maximum": 60,
+      "title": "Seconds Per Matchup",
+      "description": "Time per matchup or standings page before advancing. Long team names may stay on screen longer to show all parts."
+    },
+    "update_interval": {
+      "type": "integer",
+      "default": 120,
+      "minimum": 120,
+      "maximum": 3600,
+      "title": "Score Refresh (Seconds)",
+      "description": "Fetch a new ESPN score snapshot at this interval; slow down automatically if ESPN returns an error.",
+      "x-advanced": true
+    },
+    "decimal_places": {
+      "type": "integer",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 2,
+      "title": "Score Decimal Places",
+      "description": "Displayed score precision. Smaller panels may use fewer decimals for readability."
+    },
+    "leader_color": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "default": [
+        70,
+        255,
+        110
+      ],
+      "x-widget": "color-picker",
+      "title": "Leading Team Score Color",
+      "description": "Highlight the winning or currently leading team's score.",
+      "x-advanced": true
+    },
+    "show_matchups": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show Matchups",
+      "description": "Display live and completed head-to-head scores."
+    },
+    "show_logos": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show Team Logos",
+      "description": "Download public HTTPS team logos without ESPN credentials. Use colored team initials if unavailable."
+    },
+    "show_projections": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show Projected Scores",
+      "description": "Show a separate PROJ column for ESPN projected final totals. Missing or final projections appear as --, not fabricated scores."
+    },
+    "show_standings": {
+      "type": "boolean",
+      "default": true,
+      "title": "Show League Standings",
+      "description": "Rotate through league standings (rank, full name, record and points for on wider panels). For a pinned matchup, also turn off Pinned Matchup Only to include standings."
+    },
+    "matchup_team": {
+      "type": "string",
+      "default": "",
+      "maxLength": 128,
+      "title": "Pin Matchup — Team Name or Abbreviation",
+      "description": "Blank rotates all matchups (unless Team ID is set). Enter any full ESPN fantasy team name, abbreviation, or numeric team ID, exactly as listed in your league. Case is ignored. This takes precedence over Team ID."
+    },
+    "matchup_opponent": {
+      "type": "string",
+      "default": "",
+      "maxLength": 128,
+      "title": "Pin Matchup — Opponent (Optional)",
+      "description": "Leave blank to follow the selected team's matchup automatically. Enter the opponent's name, abbreviation or ID to pin that exact pair. If the pairing is not scheduled, the display reports NO MATCHUP."
+    },
+    "pinned_matchup_only": {
+      "type": "boolean",
+      "default": true,
+      "title": "Pinned Matchup Only",
+      "description": "When a team is selected, display only its matchup. Turn off to also rotate through league standings if enabled. Has no effect in all-matchups mode or when Show Matchups is disabled."
+    }
+  }
+}

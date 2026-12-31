@@ -1,0 +1,56 @@
+{
+  "id": "espn-fantasy-scoreboard",
+  "name": "ESPN Fantasy Scoreboard",
+  "version": "1.2.0",
+  "author": "Community",
+  "description": "Split-row ESPN fantasy matchups with full team names, separate projected scores, matchup selection and standings.",
+  "entry_point": "manager.py",
+  "class_name": "ESPNFantasyScoreboardPlugin",
+  "category": "sports",
+  "tags": [
+    "football",
+    "fantasy",
+    "espn",
+    "scoreboard"
+  ],
+  "display_modes": [
+    "espn_fantasy_scoreboard"
+  ],
+  "config_schema": "config_schema.json",
+  "compatible_versions": [
+    ">=3.8.0"
+  ],
+  "display": {
+    "design_size": {
+      "width": 128,
+      "height": 32
+    }
+  },
+  "versions": [
+    {
+      "version": "1.2.0",
+      "released": "2026-12-30",
+      "ledmatrix_min_version": "3.8.0",
+      "notes": "Split-row design; filter by any team name/abbreviation or exact pairing; full names with automatic wrapping/paging; matching standings."
+    },
+    {
+      "version": "1.1.0",
+      "released": "2026-12-30",
+      "ledmatrix_min_version": "3.8.0",
+      "notes": "Optional logos, live projections, league standings, and interleaved display pages."
+    },
+    {
+      "version": "1.0.1",
+      "released": "2026-12-30",
+      "ledmatrix_min_version": "3.8.0",
+      "notes": "Explicit ESPN status view, filtered live detail, safe credential-presence logs, visible connection errors."
+    },
+    {
+      "version": "1.0.0",
+      "released": "2026-12-30",
+      "ledmatrix_min_version": "3.8.0",
+      "notes": "League matchup scores, team filter, live polling, and offline demo."
+    }
+  ],
+  "last_updated": "2026-12-30"
+}
