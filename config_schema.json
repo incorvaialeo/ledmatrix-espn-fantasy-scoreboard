@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ESPN Fantasy Scoreboard",
+  "type": "object",
+  "x-propertyOrder": [
+    "enabled", "demo_mode", "league_id", "season", "team_id", "matchup_period",
+    "swid", "espn_s2", "display_duration", "matchup_seconds",
+    "update_interval", "decimal_places", "leader_color"
+  ],
+  "properties": {
+    "enabled": {"type": "boolean", "default": false, "title": "Enabled", "description": "Show ESPN Fantasy in your display rotation."},
+    "demo_mode": {"type": "boolean", "default": false, "title": "Demo Mode", "description": "Show clearly labeled sample scores without using ESPN or any credentials. Set Team ID to 0 for all demo matchups."},
+    "league_id": {"type": "string", "default": "", "maxLength": 500, "title": "League ID or ESPN League URL", "description": "Paste your ESPN Fantasy Football league link or the numeric leagueId from it."},
+    "season": {"type": "integer", "default": 0, "minimum": 0, "maximum": 2100, "title": "NFL Season", "description": "0 selects the current football season automatically. For the 2026 season, including January 2027 playoffs, enter 2026."},
+    "team_id": {"type": "integer", "default": 0, "minimum": 0, "maximum": 1000, "title": "Team ID", "description": "0 shows all league matchups. Enter your numeric teamId to show only your matchup (your team appears on the left)."},
+    "matchup_period": {"type": "integer", "default": 0, "minimum": 0, "maximum": 30, "title": "Matchup Period", "description": "0 follows ESPN's current matchup period. Set a number to view a specific period; playoff periods can span multiple weeks.", "x-advanced": true},
+    "swid": {"type": "string", "default": "", "title": "SWID (Private Leagues)", "description": "ESPN session cookie. Leave blank for a public league. Keep it private and enter only its value on your local device.", "x-secret": true},
+    "espn_s2": {"type": "string", "default": "", "title": "espn_s2 (Private Leagues)", "description": "Second ESPN session cookie. Leave blank for a public league. Never share or publish it.", "x-secret": true},
+    "display_duration": {"type": "number", "default": 30, "minimum": 1, "maximum": 300, "title": "Display Duration", "description": "Seconds the fantasy scoreboard stays in the LEDMatrix display rotation."},
+    "matchup_seconds": {"type": "integer", "default": 5, "minimum": 2, "maximum": 60, "title": "Seconds Per Matchup", "description": "How long each matchup is displayed before advancing."},
+    "update_interval": {"type": "integer", "default": 120, "minimum": 120, "maximum": 3600, "title": "Score Refresh (Seconds)", "description": "Fetch a new ESPN score snapshot at this interval; slow down automatically if ESPN returns an error.", "x-advanced": true},
+    "decimal_places": {"type": "integer", "default": 1, "minimum": 0, "maximum": 2, "title": "Score Decimal Places", "description": "Displayed score precision. Smaller panels may use fewer decimals for readability."},
+    "leader_color": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 255}, "minItems": 3, "maxItems": 3, "default": [70, 255, 110], "x-widget": "color-picker", "title": "Leading Team Score Color", "description": "Highlight the winning or currently leading team's score.", "x-advanced": true}
+  }
+}
